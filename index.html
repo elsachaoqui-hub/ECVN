@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電能合約通知系統 - 完整簡報</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a; /* 配合 n1_r.html 的深色底 */
+            scroll-behavior: smooth;
+        }
+
+        /* 讓每個章節佔滿全螢幕，並解決 iframe 內部捲軸問題 */
+        .section-wrapper {
+            width: 100%;
+            height: 100vh; /* 每一頁佔據一個畫面高度 */
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* 側邊快速導覽點 */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot:hover {
+            background: #34d399; /* 科技綠 */
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-dots">
+        <div class="dot" onclick="scrollToPage(0)" title="封面"></div>
+        <div class="dot" onclick="scrollToPage(1)"></div>
+        <div class="dot" onclick="scrollToPage(2)"></div>
+        <div class="dot" onclick="scrollToPage(3)"></div>
+        <div class="dot" onclick="scrollToPage(4)"></div>
+        <div class="dot" onclick="scrollToPage(5)"></div>
+        <div class="dot" onclick="scrollToPage(6)"></div>
+        <div class="dot" onclick="scrollToPage(7)"></div>
+        <div class="dot" onclick="scrollToPage(8)"></div>
+        <div class="dot" onclick="scrollToPage(9)"></div>
+    </div>
+
+    <div class="section-wrapper"><iframe src="n1_r.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n2.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n3.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n4.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n5.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n6.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n7.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n8.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n9.html"></iframe></div>
+    <div class="section-wrapper"><iframe src="n10.html"></iframe></div>
+
+    <script>
+        function scrollToPage(index) {
+            const sections = document.querySelectorAll('.section-wrapper');
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>系統架構總覽與核心模組</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            color: white;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #0f172a;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        /* Header Style */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 15px;
+        }
+        .title-area h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+        .title-area h1 span {
+            color: #34d399;
+            margin-right: 15px;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        
+        /* Architecture Layout */
+        .arch-container {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            position: relative;
+        }
+        
+        /* Left Column: Users & Sources */
+        .left-col {
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Center Column: Core System */
+        .center-col {
+            width: 55%;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Right Column: Security & Output */
+        .right-col {
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Box Styles */
+        .box-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+        .box-title i {
+            margin-right: 8px;
+            color: #34d399;
+        }
+
+        .user-group {
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #3b82f6;
+            height: 48%;
+        }
+        
+        .source-group {
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #f59e0b;
+            height: 48%;
+        }
+
+        .role-item {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #cbd5e1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+        .role-item i {
+            width: 20px;
+            color: #60a5fa;
+        }
+
+        .source-item {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #cbd5e1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+        .source-item i {
+            width: 20px;
+            color: #fbbf24;
+        }
+
+        /* Core System Styles */
+        .core-header {
+            background-color: #34d399;
+            color: #064e3b;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            flex: 1;
+        }
+
+        .module-card {
+            background-color: #334155;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .module-card:hover {
+            background-color: #475569;
+            transform: translateY(-2px);
+        }
+
+        .module-icon {
+            font-size: 24px;
+            color: #34d399;
+            margin-bottom: 8px;
+        }
+        
+        .module-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .core-footer {
+            margin-top: 20px;
+            background-color: #334155;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .footer-item {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        /* Right Column Styles */
+        .security-box {
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #ef4444;
+            flex: 1;
+        }
+
+        .security-item {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #cbd5e1;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .security-item i {
+            margin-right: 8px;
+            color: #f87171;
+        }
+        
+        .output-box {
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #a855f7;
+            flex: 1;
+        }
+
+        .output-item {
+            background-color: rgba(168, 85, 247, 0.1);
+            color: #cbd5e1;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Arrows */
+        .arrow {
+            position: absolute;
+            color: #64748b;
+            font-size: 20px;
+            z-index: 10;
+        }
+        .arrow-right-1 {
+            top: 25%;
+            left: 20%;
+            transform: translateX(-50%);
+        }
+        .arrow-right-2 {
+            top: 75%;
+            left: 20%;
+            transform: translateX(-50%);
+        }
+        .arrow-left-1 {
+            top: 25%;
+            right: 25%;
+            transform: translateX(50%);
+        }
+        .arrow-left-2 {
+            top: 75%;
+            right: 25%;
+            transform: translateX(50%);
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header">
+<div class="title-area">
+<h1><span>03</span>系統架構總覽與核心模組</h1>
+<p class="subtitle">ECVN 電能合約通知系統全景圖</p>
+</div>
+<div class="bg-gray-800 px-4 py-2 rounded-full text-xs text-gray-400 border border-gray-700">
+<i class="fas fa-layer-group mr-2 text-green-400"></i>
+                參考標準：英國 BSC / BSCP 程序規範
+            </div>
+</div>
+<!-- Main Architecture -->
+<div class="arch-container">
+<!-- Left Column -->
+<div class="left-col">
+<!-- Users -->
+<div class="user-group">
+<div class="box-title"><i class="fas fa-users"></i> 使用者與角色</div>
+<div class="role-item"><i class="fas fa-user-tie"></i> ECVNA 代理人</div>
+<div class="role-item"><i class="fas fa-industry"></i> 發電業 (Generator)</div>
+<div class="role-item"><i class="fas fa-plug"></i> 售電業/用戶 (Consumer)</div>
+<div class="role-item"><i class="fas fa-battery-full"></i> 儲能資源 (Storage)</div>
+<div class="role-item"><i class="fas fa-user-shield"></i> 平台管理者</div>
+</div>
+<!-- Data Sources -->
+<div class="source-group">
+<div class="box-title"><i class="fas fa-database"></i> 外部資料來源</div>
+<div class="source-item"><i class="fas fa-solar-panel"></i> 再生能源案場監控</div>
+<div class="source-item"><i class="fas fa-network-wired"></i> 轉直供系統結算數據</div>
+<div class="source-item"><i class="fas fa-server"></i> 轉直供系統-綠電市場彈性分配計劃契約</div>
+</div>
+</div>
+<!-- Arrows -->
+<div class="arrow arrow-right-1"><i class="fas fa-chevron-right"></i></div>
+<div class="arrow arrow-right-2"><i class="fas fa-chevron-right"></i></div>
+<!-- Center Column: Core System -->
+<div class="center-col">
+<div class="core-header">
+<i class="fas fa-microchip mr-2"></i>電力交易平台(ECVN 模組核心)
+                </div>
+<div class="modules-grid">
+<!-- Row 1 -->
+<div class="module-card">
+<i class="fas fa-id-card-alt module-icon"></i>
+<div class="module-name">註冊與授權<br/>管理模組</div>
+</div>
+<div class="module-card">
+<i class="fas fa-sitemap module-icon"></i>
+<div class="module-name">計畫群組<br/>管理模組</div>
+</div>
+<div class="module-card">
+<i class="fas fa-file-contract module-icon"></i>
+<div class="module-name">ECVN<br/>合約通知模組</div>
+</div>
+<!-- Row 2 -->
+<div class="module-card">
+<i class="fas fa-calendar-alt module-icon"></i>
+<div class="module-name">即時通訊<br/>案場資訊回傳</div>
+</div>
+<div class="module-card" style="border: 1px solid #34d399; background-color: rgba(52, 211, 153, 0.05);">
+<i class="fas fa-balance-scale module-icon"></i>
+<div class="module-name">帳務劃撥與<br/>預結算引擎</div>
+</div>
+<div class="module-card">
+<i class="fas fa-tasks module-icon"></i>
+<div class="module-name">檢核與懲罰<br/>執行模組</div>
+</div>
+<!-- Row 3 -->
+<div class="module-card">
+<i class="fas fa-calculator module-icon"></i>
+<div class="module-name">結算與分配<br/>運算核心</div>
+</div>
+<div class="module-card">
+<i class="fas fa-chart-line module-icon"></i>
+<div class="module-name">視覺化<br/>分析儀表板</div>
+</div>
+<div class="module-card">
+<i class="fas fa-bell module-icon"></i>
+<div class="module-name">異常告警與<br/>通知服務</div>
+</div>
+</div>
+<div class="core-footer">
+<div class="footer-item"><i class="fas fa-database mr-2 text-blue-400"></i>時間序列資料庫</div>
+<div class="footer-item"><i class="fas fa-cogs mr-2 text-blue-400"></i>規則引擎 (Rule Engine)</div>
+<div class="footer-item"><i class="fas fa-history mr-2 text-blue-400"></i>審計日誌 (Audit Log)</div>
+</div>
+</div>
+<!-- Arrows -->
+<div class="arrow arrow-left-1"><i class="fas fa-long-arrow-alt-left"></i></div>
+<div class="arrow arrow-left-2"><i class="fas fa-long-arrow-alt-left"></i></div>
+<!-- Right Column -->
+<div class="right-col">
+<!-- Security -->
+<div class="security-box">
+<div class="box-title"><i class="fas fa-shield-alt"></i> 通訊與資安機制</div>
+<div class="security-item"><i class="fas fa-key"></i> MFA 多因子認證 / 憑證管理</div>
+<div class="security-item"><i class="fas fa-lock"></i> 資料傳輸加密 (TLS 1.3)</div>
+<div class="security-item"><i class="fas fa-project-diagram"></i> 高資安通訊專線 / VPN</div>
+<div class="security-item"><i class="fas fa-file-signature"></i> 數位簽章與不可否認性</div>
+</div>
+<!-- Output -->
+<div class="output-box">
+<div class="box-title"><i class="fas fa-poll"></i> 輸出與應用</div>
+<div class="output-item"><i class="fas fa-chart-pie mr-2 text-purple-400"></i> 15分鐘電量分配結果</div>
+<div class="output-item"><i class="fas fa-file-invoice-dollar mr-2 text-purple-400"></i> 綠電抵扣效益報告</div>
+<div class="output-item"><i class="fas fa-exclamation-triangle mr-2 text-purple-400"></i> 預測偏差與異常報表</div>
+<div class="output-item"><i class="fas fa-search-dollar mr-2 text-purple-400"></i> 帳務稽核軌跡</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

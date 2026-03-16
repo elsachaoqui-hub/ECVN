@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECVN帳戶體系與帳務劃撥邏輯</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            width: 1280px;
+            height: 720px;
+            color: white;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            background-color: #0f172a;
+            padding: 40px 50px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Header Style */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-area h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .title-area h1 span {
+            color: #34d399;
+            margin-right: 15px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* Two Column Layout */
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .list-bullet {
+            min-width: 20px;
+            color: #34d399;
+            margin-top: 4px;
+        }
+
+        /* Account Type Grid */
+        .account-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .account-box {
+            background-color: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .account-name {
+            font-weight: 700;
+            color: #e2e8f0;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .account-desc {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background-color: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .formula-title {
+            font-size: 13px;
+            color: #60a5fa;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .formula-content {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Flow Visualization */
+        .flow-viz {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(15, 23, 42, 0.4);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .flow-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 80px;
+        }
+
+        .flow-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 5px;
+            border: 2px solid #475569;
+        }
+
+        .flow-label {
+            font-size: 11px;
+            color: #cbd5e1;
+        }
+
+        .flow-arrow {
+            flex: 1;
+            height: 2px;
+            background-color: #475569;
+            position: relative;
+            margin: 0 10px;
+        }
+
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            border-left: 6px solid #475569;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+        }
+
+        .flow-value {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #34d399;
+            background-color: rgba(6, 78, 59, 0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Accent Colors */
+        .accent-blue .card-icon { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .accent-green .card-icon { background-color: rgba(52, 211, 153, 0.15); color: #34d399; }
+        .accent-purple .card-icon { background-color: rgba(168, 85, 247, 0.15); color: #c084fc; }
+        .accent-orange .card-icon { background-color: rgba(251, 146, 60, 0.15); color: #fb923c; }
+
+        /* Background Decoration */
+        .bg-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .circle-blur {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+        .tag-essential { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .tag-new { background-color: rgba(52, 211, 153, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Decoration -->
+<div class="bg-decoration">
+<div class="circle-blur" style="width: 500px; height: 500px; background-color: #3b82f6; top: -100px; right: -100px;"></div>
+<div class="circle-blur" style="width: 400px; height: 400px; background-color: #10b981; bottom: -50px; left: -50px;"></div>
+<svg height="100%" style="opacity: 0.05; position: absolute;" width="100%">
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"></path>
+</pattern>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Header -->
+<div class="header">
+<div class="title-area">
+<h1><span>05</span>ECVN 帳戶體系與帳務劃撥邏輯</h1>
+<p class="subtitle">虛擬與實體分離的雙層帳戶架構，實現跨時段電能移轉與結算</p>
+</div>
+<div class="bg-gray-800 px-4 py-2 rounded-lg text-xs text-gray-400 border border-gray-700 flex items-center">
+<i class="fas fa-calculator mr-2 text-blue-400"></i>
+<p>每 15 分鐘為一結算單位</p>
+</div>
+</div>
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+<!-- Left Column -->
+<div class="column">
+<!-- Card 1: Account Definitions -->
+<div class="card accent-blue" style="flex: 1.2;">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-wallet"></i></div>
+<h2 class="card-title">ECVN 四大核心帳戶定義</h2>
+<span class="tag tag-new">虛擬帳戶</span>
+</div>
+<div class="card-content" style="flex: 1;">
+<p class="text-sm text-gray-400 mb-3">每個計畫群組均需建立完整的帳戶體系，以記錄物理電量與合約義務：</p>
+<div class="account-grid">
+<div class="account-box">
+<div class="account-name"><i class="fas fa-bolt text-yellow-400 mr-2"></i>發電帳戶 (Account A)</div>
+<div class="account-desc">對應再生能源案場，記錄申報核可的「預測發電量」與「合約賣出量」。</div>
+</div>
+<div class="account-box">
+<div class="account-name"><i class="fas fa-industry text-blue-400 mr-2"></i>用戶帳戶 (Account B)</div>
+<div class="account-desc">對應購電用戶，記錄申報核可的「預測用電量」與「合約買入量」。</div>
+</div>
+<div class="account-box" style="border-color: rgba(52, 211, 153, 0.4); background-color: rgba(6, 78, 59, 0.3);">
+<div class="account-name"><i class="fas fa-battery-full text-green-400 mr-2"></i>調節帳戶 (Account C)</div>
+<div class="account-desc">對應儲能資源，作為時間性差異的緩衝池 (Buffer)，負責存入餘電與釋出缺口。</div>
+</div>
+<div class="account-box">
+<div class="account-name"><i class="fas fa-book text-purple-400 mr-2"></i>計畫群組總帳</div>
+<div class="account-desc">彙整同一群組內所有 A、B、C 帳戶的淨部位，進行總體平衡監控。</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Inventory Rules -->
+<div class="card accent-orange" style="flex: 0.8;">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
+<h2 class="card-title">庫存時效規則</h2>
+</div>
+<div class="card-content">
+<div class="list-item">
+<i class="fas fa-clock list-bullet"></i>
+<p><strong>綠電庫存時效：</strong>調節帳戶 (Account C) 內的餘額需於規定時間內 (如 1 日或 N 日) 完成電能轉移。</p>
+</div>
+<div class="list-item">
+<i class="fas fa-ban list-bullet"></i>
+<p><strong>逾期歸零機制：</strong>若未於時效內完成移轉分配，系統將自動將該部分綠電庫存歸零，不予計算效益。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="column">
+<!-- Card 3: Calculation Logic -->
+<div class="card accent-green" style="flex: 1;">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-function"></i></div>
+<h2 class="card-title">運算邏輯公式 (每15分鐘)</h2>
+<span class="tag tag-essential">核心算法</span>
+</div>
+<div class="card-content">
+<div class="formula-box">
+<span class="formula-title">預估餘電 (Surplus)</span>
+<div class="formula-content">
+                            預測發電量 - 合約義務量
+                            <span class="ml-auto text-green-400 font-bold">&gt; 0 則存入帳戶 C</span>
+</div>
+</div>
+<div class="formula-box" style="border-left-color: #ef4444;">
+<span class="formula-title" style="color: #f87171;">預估殘載 (Deficit)</span>
+<div class="formula-content">
+                            預測負載量 - 合約義務量
+                            <span class="ml-auto text-red-400 font-bold">&lt; 0 則由帳戶 C 提出</span>
+</div>
+</div>
+<div class="list-item mt-3">
+<i class="fas fa-info-circle list-bullet"></i>
+<p>系統依據已核可的「合約義務量」與「發電/負載預測值」，預先計算各時段的預估餘電與殘載。</p>
+</div>
+</div>
+</div>
+<!-- Card 4: Transfer Example -->
+<div class="card accent-purple" style="flex: 1;">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+<h2 class="card-title">帳務劃撥範例</h2>
+</div>
+<div class="card-content">
+<p class="text-sm text-gray-400 mb-2 font-bold">情境一：餘電存入 (發電端)</p>
+<div class="flow-viz mb-4">
+<div class="flow-node">
+<div class="flow-icon bg-yellow-900 border-yellow-500 text-yellow-500"><i class="fas fa-sun"></i></div>
+<div class="flow-label">預測發電<br/>105</div>
+</div>
+<div class="flow-arrow">
+<div class="flow-value">+5 餘電</div>
+</div>
+<div class="flow-node">
+<div class="flow-icon bg-green-900 border-green-500 text-green-500"><i class="fas fa-battery-charging"></i></div>
+<div class="flow-label">調節帳戶 C<br/>(存入)</div>
+</div>
+</div>
+<p class="text-xs text-gray-500 mb-4 pl-2 border-l-2 border-gray-600">合約義務量 100，實際預測 105，多出 5 度存入儲能帳戶。</p>
+<p class="text-sm text-gray-400 mb-2 font-bold">情境二：殘載提出 (用戶端)</p>
+<div class="flow-viz">
+<div class="flow-node">
+<div class="flow-icon bg-green-900 border-green-500 text-green-500"><i class="fas fa-battery-full"></i></div>
+<div class="flow-label">調節帳戶 C<br/>(提出)</div>
+</div>
+<div class="flow-arrow">
+<div class="flow-value">2 殘載補給</div>
+</div>
+<div class="flow-node">
+<div class="flow-icon bg-blue-900 border-blue-500 text-blue-500"><i class="fas fa-city"></i></div>
+<div class="flow-label">用戶帳戶 B<br/>(缺口 -2)</div>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-2 pl-2 border-l-2 border-gray-600">預測用電 102，合約義務 100，不足 2 度由儲能帳戶撥補。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

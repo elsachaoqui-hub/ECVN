@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>專案概述：背景、目標與時程</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a; /* Slate 900 - Deep Blue/Black base */
+            width: 1280px;
+            height: 720px;
+            color: white;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            position: relative;
+            background-color: #0f172a;
+        }
+        .sidebar {
+            width: 400px;
+            background-color: #1e293b; /* Slate 800 */
+            display: flex;
+            flex-direction: column;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 10;
+            border-right: 1px solid #334155;
+        }
+        .content-area {
+            flex: 1;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            background-color: #0f172a;
+            position: relative;
+            z-index: 5;
+        }
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-left: 4px solid #34d399; /* Tech Green */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+        }
+        .decorative-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .circle-accent {
+            position: absolute;
+            border-radius: 50%;
+            background-color: #34d399;
+            opacity: 0.05;
+        }
+        .section-number {
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: -40px;
+            right: 20px;
+            line-height: 1;
+        }
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background-color: rgba(52, 211, 153, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            color: #34d399;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            background-color: rgba(52, 211, 153, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Decoration -->
+<div class="decorative-bg">
+<div class="circle-accent" style="width: 600px; height: 600px; top: -200px; right: -200px;"></div>
+<div class="circle-accent" style="width: 400px; height: 400px; bottom: -100px; right: 200px;"></div>
+<svg height="100%" style="position: absolute; opacity: 0.1;" width="100%">
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"></path>
+</pattern>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Sidebar (Left) -->
+<div class="sidebar">
+<div class="mb-4">
+<span class="text-green-400 font-bold tracking-widest text-sm uppercase">Project Overview</span>
+</div>
+<h1 class="text-4xl font-bold text-white mb-6 leading-tight">專案概述<br/><span class="text-gray-400 text-2xl font-normal">背景、目標與時程</span></h1>
+<div class="w-16 h-1 bg-green-500 mb-8"></div>
+<p class="text-gray-300 mb-8 leading-relaxed text-lg">
+                本計畫旨在推動綠電市場轉型，透過引入英國ECVN機制，運用電能合約排程移轉，解決現行轉供制度的餘電等問題，落實能源轉型政策。
+            </p>
+<div class="mt-auto">
+<div class="timeline-item">
+<div class="mr-4 text-green-400 text-2xl">
+<i class="fas fa-calendar-check"></i>
+</div>
+<div>
+<p class="text-xs text-gray-400 uppercase font-bold mb-1">預計履約時程</p>
+<p class="text-white font-bold text-lg">自開工日起 1 年內</p>
+<p class="text-xs text-green-400 mt-1">預計 115年 6月 1日 開工</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Area (Right) -->
+<div class="content-area">
+<div class="section-number">01</div>
+<div class="grid grid-cols-2 gap-6 h-full content-center">
+<!-- Card 1: Background -->
+<div class="card">
+<div class="flex justify-between items-start">
+<div class="icon-box">
+<i class="fas fa-history text-xl"></i>
+</div>
+<span class="bg-gray-700 text-xs px-2 py-1 rounded text-gray-300">現況挑戰</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">工作背景：綠電市場轉型</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-2">
+                        現行「二段式媒合（15分鐘+月結）」未能充分反映即時供需，導致不平衡成本由全民分攤。
+                    </p>
+<ul class="text-gray-400 text-sm list-disc list-inside mt-2 space-y-1">
+<li>需由一般轉直供模式接軌電力交易市場</li>
+<li>解決時間價值未充分反映問題</li>
+</ul>
+</div>
+<!-- Card 2: Direction -->
+<div class="card" style="border-left-color: #3b82f6;">
+<div class="flex justify-between items-start">
+<div class="icon-box" style="background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+<i class="fas fa-exchange-alt text-xl"></i>
+</div>
+<span class="bg-gray-700 text-xs px-2 py-1 rounded text-gray-300">解決方案</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">計畫方向：導入 ECVN 機制</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-2">
+                        配合「綠電市場彈性分配試行計畫 2.0」，建立每15分鐘媒合與預先排程交易機制。
+                    </p>
+<ul class="text-gray-400 text-sm list-disc list-inside mt-2 space-y-1">
+<li>賦予售電業及單一法人彈性分配權</li>
+<li>由發、售電業與台電共同承擔電網責任</li>
+</ul>
+</div>
+<!-- Card 3: Goals -->
+<div class="card" style="border-left-color: #a855f7;">
+<div class="flex justify-between items-start">
+<div class="icon-box" style="background-color: rgba(168, 85, 247, 0.1); color: #a855f7;">
+<i class="fas fa-bullseye text-xl"></i>
+</div>
+<span class="bg-gray-700 text-xs px-2 py-1 rounded text-gray-300">核心任務</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">工作目標：三大核心範疇</h3>
+<ul class="text-gray-400 text-sm space-y-2 mt-2">
+<li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2 text-xs"></i><span>建立高安全性帳務與結算體系</span></li>
+<li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2 text-xs"></i><span>增建 ECVN 模組 (註冊/帳務/預結算)</span></li>
+<li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2 text-xs"></i><span>自動化通訊與數據採集介面</span></li>
+</ul>
+</div>
+<!-- Card 4: Reference -->
+<div class="card" style="border-left-color: #f59e0b;">
+<div class="flex justify-between items-start">
+<div class="icon-box" style="background-color: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+<i class="fas fa-globe-europe text-xl"></i>
+</div>
+<span class="bg-gray-700 text-xs px-2 py-1 rounded text-gray-300">國際接軌</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">參考標準：英國模式</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-2">
+                        參考英國電力市場「交易與調度分離」之成熟設計。
+                    </p>
+<div class="flex space-x-2 mt-3">
+<span class="px-2 py-1 bg-gray-800 rounded text-xs text-gray-300 border border-gray-700">BSC 平衡與結算規則</span>
+<span class="px-2 py-1 bg-gray-800 rounded text-xs text-gray-300 border border-gray-700">BSCP 程序規範</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>日前排程與合約通知流程</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            width: 1280px;
+            height: 720px;
+            color: white;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            background-color: #0f172a;
+            padding: 40px 50px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Header Style */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-area h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .title-area h1 span {
+            color: #34d399;
+            margin-right: 15px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* Main Content Layout */
+        .content-area {
+            display: flex;
+            flex: 1;
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .timeline-track {
+            position: absolute;
+            left: 24px;
+            top: 20px;
+            bottom: 20px;
+            width: 4px;
+            background-color: #334155;
+            z-index: 0;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-marker {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background-color: #1e293b;
+            border: 4px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-weight: bold;
+            font-size: 18px;
+            margin-right: 25px;
+            flex-shrink: 0;
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .timeline-content {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: #1e293b;
+            transform: rotate(45deg);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Active/Highlight States */
+        .timeline-item.active .timeline-marker {
+            border-color: #34d399;
+            color: #34d399;
+            background-color: rgba(52, 211, 153, 0.1);
+        }
+
+        .timeline-item.urgent .timeline-marker {
+            border-color: #f59e0b;
+            color: #f59e0b;
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        .time-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background-color: #3b82f6;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .urgent .time-badge {
+            background-color: #f59e0b;
+            color: #000;
+        }
+
+        /* Right Panel: Validation & Data */
+        .info-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .check-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .check-item i {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .data-field {
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .status-success { background-color: rgba(52, 211, 153, 0.2); color: #34d399; }
+        .status-warning { background-color: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .status-error { background-color: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        /* Background Decoration */
+        .bg-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .circle-blur {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body style="">
+<div class="slide-container">
+<!-- Background Decoration -->
+<div class="bg-decoration">
+<div class="circle-blur" style="width: 400px; height: 400px; background-color: #3b82f6; top: -100px; right: -50px;"></div>
+<div class="circle-blur" style="width: 300px; height: 300px; background-color: #10b981; bottom: 50px; left: -50px;"></div>
+<svg height="100%" style="position: absolute; opacity: 0.05;" width="100%">
+<pattern height="40" id="grid" patternUnits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"></path>
+</pattern>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Header -->
+<div class="header">
+<div class="title-area">
+<h1><span>06</span>日前排程與合約通知流程 (ECVN)</h1>
+<p class="subtitle">標準化 D-1 日前排程作業規範與申報檢核機制</p>
+</div>
+<div class="bg-gray-800 px-4 py-2 rounded-lg text-xs text-gray-400 border border-gray-700 flex items-center">
+<i class="fas fa-clock mr-2 text-yellow-400"></i>
+<p>每日 16:00 截止申報</p>
+</div>
+</div>
+<!-- Content Area -->
+<div class="content-area">
+<!-- Timeline Section -->
+<div class="timeline-section">
+<div class="timeline-track"></div>
+<!-- Step 1 -->
+<div class="timeline-item active urgent">
+<div class="timeline-marker"><i class="fas fa-file-upload"></i></div>
+<div class="timeline-content">
+<div class="time-badge">D-1 16:00 前</div>
+<h3 class="text-xl font-bold text-white mb-2">提交預測與排程</h3>
+<p class="text-gray-400 text-sm mb-3">代理人 (ECVNA) 必須於截止時間前提交下列資料：</p>
+<div class="flex gap-2">
+<span class="bg-gray-800 text-xs px-2 py-1 rounded text-gray-300 border border-gray-700">發電預測</span>
+<span class="bg-gray-800 text-xs px-2 py-1 rounded text-gray-300 border border-gray-700">負載預測</span>
+<span class="bg-gray-800 text-xs px-2 py-1 rounded text-gray-300 border border-gray-700">合約義務量</span>
+<span class="bg-gray-800 text-xs px-2 py-1 rounded text-gray-300 border border-gray-700">儲能充放電排程</span>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="timeline-item active">
+<div class="timeline-marker"><i class="fas fa-search-dollar"></i></div>
+<div class="timeline-content">
+<div class="time-badge" style="background-color: #8b5cf6;">系統即時驗證</div>
+<h3 class="text-xl font-bold text-white mb-2">自動化合規檢核</h3>
+<p class="text-gray-400 text-sm mb-2">系統收到申報後立即進行多層次驗證，確保資料合規。</p>
+<div class="flex items-center text-xs text-gray-400 bg-gray-800 p-2 rounded border border-gray-700">
+<i class="fas fa-stopwatch text-yellow-400 mr-2"></i>
+<p>若不合規，系統將於 <strong class="text-white">20 分鐘內</strong> 發布拒絕報告 (Rejection Report)</p>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="timeline-item">
+<div class="timeline-marker"><i class="fas fa-stamp"></i></div>
+<div class="timeline-content">
+<div class="time-badge" style="background-color: #10b981;">申報核可與修正</div>
+<h3 class="text-xl font-bold text-white mb-2">核可確認與修正機制</h3>
+<p class="text-gray-400 text-sm mb-2">已申報的 ECVN 無法撤回，僅可透過調整機制修正：</p>
+<ul class="text-sm text-gray-300 space-y-1 ml-4 list-disc">
+<li><strong>新增 (Addition)：</strong>補充新的結算日或電量資料。</li>
+<li><strong>取代 (Replacement)：</strong>以相同識別碼提交新資料取代原通知。</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Right Info Panel -->
+<div class="info-panel">
+<!-- Validation Card -->
+<div class="info-card" style="border-left-color: #f59e0b;">
+<div class="info-header">
+<i class="fas fa-check-double text-yellow-400 mr-2"></i>
+<span class="info-title">系統驗證項目</span>
+</div>
+<ul class="check-list">
+<li class="check-item"><i class="fas fa-check text-green-400"></i><p><strong>格式驗證：</strong>符合 BSCP 規定格式與必要欄位。</p></li>
+<li class="check-item"><i class="fas fa-check text-green-400"></i><p><strong>時效驗證：</strong>授權與通知是否在有效期內。</p></li>
+<li class="check-item"><i class="fas fa-check text-green-400"></i><p><strong>授權驗證：</strong>是否存在有效之 ECVNA 授權金鑰。</p></li>
+<li class="check-item"><i class="fas fa-check text-green-400"></i><p><strong>合約數量：</strong>範圍 -99,999.999 至 99,999.999 MWh。</p></li>
+</ul>
+</div>
+<!-- Data Fields Card -->
+<div class="info-card" style="border-left-color: #3b82f6;">
+<div class="info-header">
+<i class="fas fa-database text-blue-400 mr-2"></i>
+<span class="info-title">關鍵申報欄位</span>
+</div>
+<div class="data-field">
+<span>ECVNA 識別碼 / 授權 ID</span>
+<i class="fas fa-key text-gray-500"></i>
+</div>
+<div class="data-field">
+<span>授權金鑰 (Auth Key)</span>
+<i class="fas fa-lock text-gray-500"></i>
+</div>
+<div class="data-field">
+<span>ECVN 識別碼 (Unique ID)</span>
+<i class="fas fa-fingerprint text-gray-500"></i>
+</div>
+<div class="data-field">
+<span>生效日 / 終止日</span>
+<i class="fas fa-calendar-alt text-gray-500"></i>
+</div>
+<div class="data-field">
+<span>各時段合約數量 (MWh)</span>
+<i class="fas fa-chart-bar text-gray-500"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

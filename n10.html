@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>維運與資安要求</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            width: 1280px;
+            height: 720px;
+            color: white;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            background-color: #0f172a;
+            padding: 40px 50px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Header Style */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-area h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .title-area h1 span {
+            color: #34d399;
+            margin-right: 15px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* Main Grid Layout */
+        .matrix-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 2fr 1fr;
+            gap: 24px;
+            flex: 1;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Card Styles */
+        .matrix-card {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .matrix-card:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            background-color: #24344d;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* List Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            background-color: rgba(15, 23, 42, 0.4);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .item-icon {
+            margin-top: 2px;
+            margin-right: 10px;
+            font-size: 14px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .item-content h4 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .item-content p {
+            margin: 0;
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* Bottom Row - Continuous Improvement */
+        .bottom-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
+            border-left: 4px solid #10b981;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .bottom-content {
+            display: flex;
+            flex: 1;
+            justify-content: space-around;
+            align-items: center;
+            height: 100%;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            background-color: rgba(16, 185, 129, 0.05);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .arrow-divider {
+            color: #475569;
+            font-size: 20px;
+        }
+
+        /* Themes */
+        .theme-blue .card-icon { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .theme-blue .item-icon { color: #60a5fa; }
+        .theme-blue { border-top: 4px solid #3b82f6; }
+
+        .theme-purple .card-icon { background-color: rgba(168, 85, 247, 0.15); color: #c084fc; }
+        .theme-purple .item-icon { color: #c084fc; }
+        .theme-purple { border-top: 4px solid #a855f7; }
+
+        .theme-green .card-icon { background-color: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .theme-green h4 { color: #34d399; }
+        
+        /* Background Decoration */
+        .bg-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .circle-blur {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: auto;
+        }
+        .tag-blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+        .tag-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Decoration -->
+<div class="bg-decoration">
+<div class="circle-blur" style="width: 500px; height: 500px; background-color: #3b82f6; top: -100px; left: -100px;"></div>
+<div class="circle-blur" style="width: 400px; height: 400px; background-color: #a855f7; bottom: -50px; right: -50px;"></div>
+<svg height="100%" style="position: absolute; opacity: 0.05;" width="100%">
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"></path>
+</pattern>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Header -->
+<div class="header">
+<div class="title-area">
+<h1><span>10</span>維運與資安要求</h1>
+<p class="subtitle">全方位系統防護網與永續營運承諾</p>
+</div>
+<div class="bg-gray-800 px-4 py-2 rounded-lg text-xs text-gray-400 border border-gray-700 flex items-center">
+<i class="fas fa-shield-alt mr-2 text-purple-400"></i>
+<p>ISO 27001 標準對齊</p>
+</div>
+</div>
+<!-- Matrix Content -->
+<div class="matrix-container">
+<!-- Card 1: Operations Management -->
+<div class="matrix-card theme-blue">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-server"></i></div>
+<div>
+<div class="card-title">維運管理機制</div>
+<div class="card-subtitle">高可用性與穩定性保障</div>
+</div>
+</div>
+<div class="items-grid">
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-code-branch"></i></div>
+<div class="item-content">
+<h4>多環境版本管理</h4>
+<p>開發/測試/正式環境隔離，Git 版控與 CI/CD 部署。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-bell"></i></div>
+<div class="item-content">
+<h4>監控與告警系統</h4>
+<p>24x7 即時監控系統資源與服務狀態，異常自動通報。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-history"></i></div>
+<div class="item-content">
+<h4>備援與演練</h4>
+<p>定期資料備份、異地備援機制與災難復原(DR)演練。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-clipboard-check"></i></div>
+<div class="item-content">
+<h4>異動管理流程</h4>
+<p>嚴謹的 Change Request (CR) 審核與變更紀錄。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-phone-alt"></i></div>
+<div class="item-content">
+<h4>假日緊急支援</h4>
+<p>建立緊急應變小組與 Call Tree，保障非上班日運作。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-file-invoice"></i></div>
+<div class="item-content">
+<h4>SLA 與報表</h4>
+<p>定期產出維運報表，確保服務水準 (Availability) 達標。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Security Protection -->
+<div class="matrix-card theme-purple">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-user-shield"></i></div>
+<div>
+<div class="card-title">資安防護規範</div>
+<div class="card-subtitle">符合資通安全法與國際標準</div>
+</div>
+</div>
+<div class="items-grid">
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-bug"></i></div>
+<div class="item-content">
+<h4>弱掃與滲透測試</h4>
+<p>定期執行系統弱點掃描與源碼檢測，修補安全漏洞。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-file-contract"></i></div>
+<div class="item-content">
+<h4>合規標準對齊</h4>
+<p>遵循資通安全法與 ISO 27001 資訊安全管理系統要求。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-key"></i></div>
+<div class="item-content">
+<h4>全加密防護</h4>
+<p>資料傳輸 (TLS 1.3) 與靜態資料 (AES-256) 全程加密。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-database"></i></div>
+<div class="item-content">
+<h4>資料保留政策</h4>
+<p>依規定義資料生命週期，過期資料安全銷毀。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-signature"></i></div>
+<div class="item-content">
+<h4>數位簽章與不可否認</h4>
+<p>關鍵交易與申報操作皆需數位簽章，確保責任歸屬。</p>
+</div>
+</div>
+<div class="list-item">
+<div class="item-icon"><i class="fas fa-user-lock"></i></div>
+<div class="item-content">
+<h4>隱私保護</h4>
+<p>個資去識別化處理，嚴格控管資料存取權限。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Continuous Improvement -->
+<div class="matrix-card bottom-card theme-green">
+<div class="card-icon" style="margin-right: 30px;"><i class="fas fa-rocket"></i></div>
+<div style="margin-right: 40px; min-width: 150px;">
+<div class="card-title">持續精進</div>
+<div class="card-subtitle">滾動式調整與擴充</div>
+</div>
+<div class="bottom-content">
+<div class="process-step">
+<i class="fas fa-sync-alt text-green-400 mr-3"></i>
+<div>
+<h4 class="text-white font-bold text-sm">規則滾動調整</h4>
+<p class="text-gray-400 text-xs">配合市場營運規則修訂</p>
+</div>
+</div>
+<div class="arrow-divider"><i class="fas fa-chevron-right"></i></div>
+<div class="process-step">
+<i class="fas fa-cubes text-green-400 mr-3"></i>
+<div>
+<h4 class="text-white font-bold text-sm">模組功能擴充</h4>
+<p class="text-gray-400 text-xs">彈性架構支援未來業務</p>
+</div>
+</div>
+<div class="arrow-divider"><i class="fas fa-chevron-right"></i></div>
+<div class="process-step">
+<i class="fas fa-chart-line text-green-400 mr-3"></i>
+<div>
+<h4 class="text-white font-bold text-sm">效能持續優化</h4>
+<p class="text-gray-400 text-xs">應對資料量成長挑戰</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>結算與效益分析功能</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            width: 1280px;
+            height: 720px;
+            color: white;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            background-color: #0f172a;
+            padding: 40px 50px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Header Style */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-area h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .title-area h1 span {
+            color: #34d399;
+            margin-right: 15px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* Main Content Layout */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Process Flow Section */
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .process-line {
+            position: absolute;
+            top: 50%;
+            left: 60px;
+            right: 60px;
+            height: 2px;
+            background-color: #334155;
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        .process-step {
+            position: relative;
+            z-index: 1;
+            background-color: #1e293b;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 30%;
+        }
+
+        .step-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #0f172a;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .process-step:hover .step-icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        .arrow-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #475569;
+            font-size: 20px;
+            background-color: #1e293b;
+            padding: 0 10px;
+        }
+
+        /* Rules Section */
+        .rules-container {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .rule-card {
+            flex: 1;
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 6px solid;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rule-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .rule-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .rule-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .rule-badge {
+            align-self: flex-start;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .formula-display {
+            background-color: #0f172a;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #e2e8f0;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Outputs Grid */
+        .outputs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .output-card {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+
+        .output-card:hover {
+            background-color: rgba(30, 41, 59, 0.8);
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+
+        .output-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background-color: rgba(15, 23, 42, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .output-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        /* Background Decoration */
+        .bg-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .circle-blur {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+        }
+
+        /* Theme Colors */
+        .theme-blue { border-color: #3b82f6; color: #3b82f6; }
+        .theme-green { border-color: #10b981; color: #10b981; }
+        .theme-purple { border-color: #a855f7; color: #a855f7; }
+        .theme-orange { border-color: #f59e0b; color: #f59e0b; }
+        .theme-red { border-color: #ef4444; color: #ef4444; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Decoration -->
+<div class="bg-decoration">
+<div class="circle-blur" style="width: 500px; height: 500px; background-color: #3b82f6; top: -100px; right: -100px;"></div>
+<div class="circle-blur" style="width: 400px; height: 400px; background-color: #a855f7; bottom: -50px; left: -50px;"></div>
+<svg height="100%" style="opacity: 0.05; position: absolute;" width="100%">
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"></path>
+</pattern>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Header -->
+<div class="header">
+<div class="title-area">
+<h1><span>08</span>結算與效益分析功能</h1>
+<p class="subtitle">跨市場協作結算與合規檢核機制</p>
+</div>
+<div class="bg-gray-800 px-4 py-2 rounded-lg text-xs text-gray-400 border border-gray-700 flex items-center">
+<i class="fas fa-cogs mr-2 text-blue-400"></i>
+<p>自動化分配引擎</p>
+</div>
+</div>
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+<!-- Top: Process Flow -->
+<div class="process-flow">
+<div class="process-line"></div>
+<!-- Step 1 -->
+<div class="process-step">
+<div class="step-icon-wrapper theme-blue">
+<i class="fas fa-database"></i>
+</div>
+<h3 class="step-title">1. 數據介接</h3>
+<p class="step-desc">介接「轉直供系統」基礎資料<br/>擷取每 15 分鐘發用電結算數值</p>
+</div>
+<i class="fas fa-chevron-right arrow-icon" style="left: 33%;"></i>
+<!-- Step 2 -->
+<div class="process-step">
+<div class="step-icon-wrapper theme-purple">
+<i class="fas fa-object-group"></i>
+</div>
+<h3 class="step-title">2. 移轉併入</h3>
+<p class="step-desc">將調節帳戶 C 之有效移轉電能<br/>併入計畫群組之可用綠電總量</p>
+</div>
+<i class="fas fa-chevron-right arrow-icon" style="left: 66%;"></i>
+<!-- Step 3 -->
+<div class="process-step">
+<div class="step-icon-wrapper theme-green">
+<i class="fas fa-chart-pie"></i>
+</div>
+<h3 class="step-title">3. 最終分配</h3>
+<p class="step-desc">系統依據用戶權重或優先順序策略<br/>自動執行用戶電量最終分配</p>
+</div>
+</div>
+<!-- Middle: Validation Rules -->
+<div class="rules-container">
+<!-- Rule 1 -->
+<div class="rule-card theme-red" style="border-left-color: #ef4444;">
+<div class="rule-header">
+<div class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center text-red-500">
+<i class="fas fa-ban"></i>
+</div>
+<h3 class="rule-title">規則一：產量限制檢核</h3>
+</div>
+<div class="rule-content">
+<div class="rule-badge">物理產量限制</div>
+<p class="text-sm text-gray-300 mb-2">確保分配給用戶的轉供量，絕對不超過發電端之實際供給潛力。</p>
+<div class="formula-display">
+<span class="text-red-400">IF</span> (用戶分配總量 &gt; 實體發電 + 有效移轉)
+                        <br/>
+<span class="text-red-400">THEN</span> 判定無效，退回修正
+                    </div>
+</div>
+</div>
+<!-- Rule 2 -->
+<div class="rule-card theme-orange" style="border-left-color: #f59e0b;">
+<div class="rule-header">
+<div class="w-8 h-8 rounded bg-yellow-500/10 flex items-center justify-center text-yellow-500">
+<i class="fas fa-balance-scale"></i>
+</div>
+<h3 class="rule-title">規則二：移轉合規檢核</h3>
+</div>
+<div class="rule-content">
+<div class="rule-badge">儲能移轉與殘載限制</div>
+<p class="text-sm text-gray-300 mb-2">確認儲能充放電行為與殘載補給需求一致，防止虛擬綠電套利。</p>
+<div class="formula-display">
+<span class="text-yellow-400">CHECK</span> (儲能放電量 == 殘載補給量)
+                        <br/>
+<span class="text-yellow-400">AND</span> (儲能充電量 == 餘電存入量)
+                    </div>
+</div>
+</div>
+</div>
+<!-- Bottom: Outputs Grid -->
+<div class="outputs-grid">
+<div class="output-card">
+<div class="output-icon text-blue-400">
+<i class="fas fa-table"></i>
+</div>
+<div class="output-text">15分鐘分配結果表</div>
+</div>
+<div class="output-card">
+<div class="output-icon text-green-400">
+<i class="fas fa-leaf"></i>
+</div>
+<div class="output-text">綠電抵扣效益分析</div>
+</div>
+<div class="output-card">
+<div class="output-icon text-red-400">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="output-text">不平衡成本報告</div>
+</div>
+<div class="output-card">
+<div class="output-icon text-purple-400">
+<i class="fas fa-file-signature"></i>
+</div>
+<div class="output-text">完整稽核軌跡</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

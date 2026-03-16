@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>電力交易平台暨電能合約通知系統建置</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a; /* 設為深色底防止拉動時白邊 */
+        }
+        .slide-container {
+            width: 100%; /* 改為 100% 寬 */
+            min-height: 100vh; /* 改為至少一螢幕高 */
+            display: flex;
+            background-color: #0f172a;
+            position: relative;
+            overflow: hidden; /* 防止背景圓形溢出 */
+        }
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* 調整 SVG 裝飾在寬螢幕下的表現 */
+        .tech-decor {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+    <div class="decorative-circle" style="width: 60vw; height: 60vw; background-color: #1e293b; top: -10vw; right: -10vw; opacity: 0.5;"></div>
+    <div class="decorative-circle" style="width: 40vw; height: 40vw; background-color: #1e3a8a; bottom: -5vw; left: -5vw; opacity: 0.3;"></div>
+
+    <div class="tech-decor">
+        <svg fill="none" height="100%" viewbox="0 0 500 720" width="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <path d="M50 720 L50 600 L150 500 L150 0" stroke="#34d399" stroke-opacity="0.2" stroke-width="2"></path>
+            <path d="M120 720 L120 550 L250 420 L250 0" stroke="#34d399" stroke-opacity="0.15" stroke-width="1"></path>
+            <path d="M250 720 L250 600 L400 450 L400 0" stroke="#34d399" stroke-opacity="0.1" stroke-width="3"></path>
+            <circle cx="150" cy="500" fill="#34d399" fill-opacity="0.8" r="4"></circle>
+            <circle cx="250" cy="420" fill="#34d399" fill-opacity="0.6" r="3"></circle>
+            <circle cx="400" cy="450" fill="#34d399" fill-opacity="0.4" r="5"></circle>
+        </svg>
+    </div>
+
+    <div class="container mx-auto px-8 md:px-24 py-16 z-10 flex flex-col justify-center min-h-screen">
+        <div class="flex items-center mb-12">
+            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4 shadow-lg flex-shrink-0">
+                <i class="fas fa-bolt text-blue-800 text-2xl"></i>
+            </div>
+            <div class="border-l-2 border-gray-400 pl-4">
+                <p class="text-gray-300 text-lg tracking-widest font-medium">台灣電力股份有限公司</p>
+            </div>
+        </div>
+
+        <div class="mb-12">
+            <div class="inline-block bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded mb-6 tracking-wider uppercase">資訊服務勞務採購案</div>
+            <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6 tracking-wide">
+                電力交易平台暨<br/>
+                <span class="text-green-400">電能合約通知系統</span>建置
+            </h1>
+            <div class="h-1.5 w-32 bg-green-400 mb-8"></div>
+            <p class="text-xl md:text-3xl text-gray-300 font-light max-w-2xl">
+                ECVN 模組建置與結算機制說明
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-gray-400 glass-panel p-8 rounded-2xl w-full max-w-3xl">
+            <div>
+                <p class="text-green-400 text-xs font-bold uppercase tracking-wider mb-2">對象 Target</p>
+                <p class="text-white text-xl font-medium"><i class="fas fa-users mr-3 text-base"></i>投標廠商 / 技術團隊</p>
+            </div>
+            <div>
+                <p class="text-green-400 text-xs font-bold uppercase tracking-wider mb-2">版本 Version</p>
+                <p class="text-white text-xl font-medium"><i class="fas fa-code-branch mr-3 text-base"></i>v1.0 (詢價用草案)</p>
+            </div>
+            <div class="md:col-span-2 border-t border-gray-700 pt-6 mt-2">
+                <p class="text-green-400 text-xs font-bold uppercase tracking-wider mb-2">日期 Date</p>
+                <p class="text-white text-xl font-medium"><i class="far fa-calendar-alt mr-3 text-base"></i>2026年03月04日</p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
